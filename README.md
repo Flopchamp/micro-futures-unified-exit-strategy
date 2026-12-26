@@ -92,8 +92,15 @@ This strategy implements an ultra-aggressive scalping and swing trading system w
 ### Risk Management
 - **Dynamic Stops**: 1.2-1.8x ATR based on timeframe
 - **Progressive Exits**: 60% quick, 40% runners
-- **Daily Loss Protection**: 5% maximum daily drawdown
+- **Daily Loss Protection**: 5% of **initial capital** by default, or a fixed dollar cap via `Max Daily Loss ($)`
 - **Position Limits**: 12% max per trade, 2 concurrent positions max
+
+> **Prop-firm accounts — read this.** The percentage limits above are a share of account
+> size, while prop-firm caps are fixed dollar amounts. They only coincide at one account
+> size. On a Topstep 50K with a $2,000 daily cap, setting `initial_capital=50000` and
+> leaving Max Daily Loss at 5% produces a $2,500 limit, which breaches the cap; the 8%
+> maximum allows $4,000. Set **`Max Daily Loss ($)`** to your firm's stated figure and
+> the percentage is ignored.
 
 ### Signal Quality
 - **Multiple Confirmations**: Requires trend + momentum + price action alignment
