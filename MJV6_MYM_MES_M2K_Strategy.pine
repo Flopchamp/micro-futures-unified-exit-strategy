@@ -39,7 +39,8 @@ instrumentRiskMultiplier = isM2K ? 1.3 : isMYM ? 1.1 : isMES ? 1.0 : 1.0
 adjustedRiskPercent = baseRiskPercent * instrumentRiskMultiplier
 useTP = input.bool(true, "Use Take Profit Levels")
 useSL = input.bool(true, "Use Stop Loss")
-maxDailyLoss = input.float(5.0, "Max Daily Loss (%)", minval=2.0, maxval=8.0)
+maxDailyLoss = input.float(5.0, "Max Daily Loss (%)", minval=2.0, maxval=8.0, tooltip="Percent of INITIAL capital, not current equity. Prop-firm limits are fixed dollar amounts, so a percentage only matches your firm's cap at one account size. If your firm states a dollar limit, use 'Max Daily Loss ($)' below instead.")
+maxDailyLossDollars = input.float(0.0, "Max Daily Loss ($, 0 = use %)", minval=0.0, tooltip="Fixed dollar daily loss cap. When above 0 it overrides the percentage above. Set it to your firm's stated limit: e.g. 2000 for a Topstep 50K, where 5% of 50,000 would be 2,500 and would breach the cap.")
 maxPositionSize = input.float(12.0, "Max Position Size (% of Equity)", minval=5.0, maxval=25.0)
 // === ULTRA MODE CONTROLS ===
 ultraMode = input.bool(true, "Enable Ultra Trading Mode")
@@ -389,7 +390,9 @@ var float dailyPnL = 0.0
 if dayofweek != dayofweek[1]
     dailyPnL := 0.0
 dailyPnL += strategy.netprofit - strategy.netprofit[1]
-maxLossReached = dailyPnL < -strategy.initial_capital * maxDailyLoss / 100
+// Fixed dollar cap wins when set; otherwise fall back to the percentage of initial capital.
+dailyLossLimit = maxDailyLossDollars > 0 ? maxDailyLossDollars : strategy.initial_capital * maxDailyLoss / 100
+maxLossReached = dailyPnL < -dailyLossLimit
 // Futures-optimized entry conditions with session awareness
 sessionAdjustedSignal = not enableSessionFilters or (isRegularSession or isPreMarket or isAfterHours)
 ultraBuyCondition = ultraBuySignal and sessionAdjustedSignal
