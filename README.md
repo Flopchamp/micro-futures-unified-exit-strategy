@@ -283,10 +283,10 @@ Trail Distance: 0.6x ATR
 
 ### Performance Metrics to Monitor
 - **Total Trades**: High frequency expected (watch for overtrading >1000/month)
-- **Win Rate**: Secondary metric (60-75% typical with good filters)
+- **Win Rate**: Secondary metric — read it off your own backtest rather than against a target. A high-frequency strategy can be profitable below 50% when the average win exceeds the average loss plus costs.
 - **Profit Factor**: Target 1.3+ (critical for high-frequency strategies)
 - **Average Trade**: Should exceed commission + slippage costs
-- **Max Drawdown**: Should be <15-20%
+- **Max Drawdown**: Set your own ceiling before you test and judge against that — on a prop account it is your firm's stated drawdown rule, not a preference
 - **Average Win vs Average Loss**: Monitor R/R balance
 - **Trades Per Session**: Check session distribution
 
